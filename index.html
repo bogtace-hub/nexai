@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080912">
+  <title>NEXAI — Your AI, Beyond Limits</title>
+  <style>
+    :root {
+      --bg:#080912; --panel:#101321; --panel2:#151a2c; --line:rgba(0,240,255,.18);
+      --cyan:#00f0ff; --pink:#ff35c8; --text:#eef7ff; --muted:#8e9ab4;
+      --glow:0 0 22px rgba(0,240,255,.16);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(0,240,255,.10),transparent 35%),radial-gradient(ellipse at 95% 85%,rgba(255,53,200,.09),transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    button,input{font:inherit}
+    .app{min-height:100vh;display:grid;grid-template-columns:260px 1fr;max-width:1600px;margin:auto}
+    aside{border-right:1px solid var(--line);padding:24px 18px;background:rgba(8,9,18,.72);display:flex;flex-direction:column;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;padding:4px 8px}
+    .logo{width:38px;height:38px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:900;text-shadow:0 0 12px var(--cyan);box-shadow:var(--glow);transform:rotate(-4deg)}
+    .brand-name{font-weight:900;letter-spacing:.18em;font-size:19px}
+    .brand-name span{color:var(--cyan)}
+    .tag{font-size:10px;color:var(--muted);letter-spacing:.16em;margin:0 8px;text-transform:uppercase}
+    .new-chat{border:1px solid rgba(0,240,255,.45);background:linear-gradient(110deg,rgba(0,240,255,.13),rgba(255,53,200,.08));color:var(--text);border-radius:12px;padding:13px;text-align:left;cursor:pointer;box-shadow:var(--glow)}
+    .new-chat:hover,.send:hover{filter:brightness(1.15)}
+    .side-note{margin-top:auto;border:1px solid var(--line);background:rgba(16,19,33,.7);padding:14px;border-radius:14px;color:var(--muted);font-size:12px;line-height:1.6}
+    .side-note strong{color:var(--cyan);display:block;margin-bottom:5px;letter-spacing:.12em}
+    main{display:flex;flex-direction:column;min-height:100vh;min-width:0}
+    header{height:76px;padding:0 32px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:rgba(8,9,18,.45);backdrop-filter:blur(14px)}
+    .status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#64ff9b;box-shadow:0 0 10px #64ff9b}
+    .lang{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:9px;cursor:pointer}
+    .content{width:min(900px,100%);margin:0 auto;padding:42px 28px 20px;display:flex;flex-direction:column;flex:1}
+    .welcome{text-align:center;margin:28px 0 32px}
+    .eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.25em;text-transform:uppercase}
+    h1{font-size:clamp(36px,7vw,62px);margin:13px 0 10px;letter-spacing:.04em;line-height:1.05}
+    h1 span{color:var(--cyan);text-shadow:0 0 24px rgba(0,240,255,.35)}
+    .subtitle{color:var(--muted);font-size:15px;line-height:1.6;margin:0 auto;max-width:520px}
+    .suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:680px;width:100%;margin:0 auto 28px}
+    .suggestion{background:rgba(16,19,33,.78);border:1px solid var(--line);border-radius:13px;padding:15px;text-align:left;color:var(--text);cursor:pointer;transition:.2s}
+    .suggestion:hover{border-color:var(--cyan);box-shadow:var(--glow);transform:translateY(-2px)}
+    .suggestion b{display:block;font-size:13px;margin-bottom:5px}
+    .suggestion small{color:var(--muted);font-size:11px}
+    .chat{display:flex;flex-direction:column;gap:16px;flex:1;padding-bottom:18px}
+    .message{display:flex;gap:11px;max-width:85%;animation:appear .2s ease}
+    .message.user{align-self:flex-end;flex-direction:row-reverse}
+    .avatar{width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--cyan);border:1px solid rgba(0,240,255,.4);background:rgba(0,240,255,.08)}
+    .user .avatar{color:var(--pink);border-color:rgba(255,53,200,.4);background:rgba(255,53,200,.08)}
+    .bubble{padding:12px 15px;border:1px solid var(--line);background:rgba(16,19,33,.9);border-radius:4px 14px 14px 14px;line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .user .bubble{border-color:rgba(255,53,200,.25);background:rgba(255,53,200,.07);border-radius:14px 4px 14px 14px}
+    .composer-wrap{position:sticky;bottom:0;padding:14px 28px 18px;background:linear-gradient(transparent,var(--bg) 22%)}
+    .composer{width:min(840px,100%);margin:auto;display:flex;gap:10px;padding:9px;border:1px solid rgba(0,240,255,.35);background:#101321;border-radius:16px;box-shadow:0 0 26px rgba(0,240,255,.09)}
+    .composer input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);padding:9px 10px;font-size:14px}
+    .composer input::placeholder{color:#68748e}
+    .send{width:43px;height:43px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--cyan),#1686ff);color:#061018;font-size:19px;font-weight:900;cursor:pointer}
+    .disclaimer{text-align:center;color:#69748c;font-size:10px;margin:9px 0 0}
+    .mobile-brand{display:none}
+    @keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:760px){
+      .app{grid-template-columns:1fr}
+      aside{display:none}
+      header{height:62px;padding:0 17px}
+      .mobile-brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.15em}
+      .mobile-brand span{color:var(--cyan)}
+      .content{padding:26px 16px 12px}
+      .welcome{margin:30px 0 25px}
+      .subtitle{font-size:13px}
+      .suggestions{gap:9px}
+      .suggestion{padding:12px}
+      .suggestion b{font-size:12px}
+      .suggestion small{font-size:10px}
+      .message{max-width:94%}
+      .composer-wrap{padding:10px 12px 13px}
+      .composer{border-radius:14px}
+    }
+    @media(max-width:390px){.suggestions{grid-template-columns:1fr}.welcome{margin-top:18px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">N</div><div class="brand-name">NEX<span>AI</span></div></div>
+    <p class="tag" id="sideLabel">WORKSPACE</p>
+    <button class="new-chat" id="newChat">＋ &nbsp; Новый диалог</button>
+    <div class="side-note"><strong>NEXAI / PROTOTYPE 01</strong><span id="sideNote">Интерфейс готов. Подключение настоящей языковой модели — следующий этап.</span></div>
+  </aside>
+  <main>
+    <header>
+      <div class="mobile-brand"><div class="logo">N</div> NEX<span>AI</span></div>
+      <div class="status"><i class="dot"></i><span id="statusText">Интерфейс активен</span></div>
+      <button class="lang" id="langBtn">RU / EN</button>
+    </header>
+    <section class="content">
+      <div class="welcome" id="welcome">
+        <div class="eyebrow" id="eyebrow">NEXT GENERATION INTELLIGENCE</div>
+        <h1>Meet <span>NEXAI</span></h1>
+        <p class="subtitle" id="subtitle">Твоя новая AI-система. Задавай вопросы, исследуй идеи и создавай новое.</p>
+      </div>
+      <div class="suggestions" id="suggestions">
+        <button class="suggestion" data-prompt="Помоги придумать идею для проекта"><b>✦ Генерация идей</b><small>Найди новое направление</small></button>
+        <button class="suggestion" data-prompt="Объясни, как работает искусственный интеллект"><b>⌘ Изучить технологии</b><small>Сложное — простыми словами</small></button>
+        <button class="suggestion" data-prompt="Составь план изучения Python"><b>⌁ Учиться и расти</b><small>Создай план обучения</small></button>
+        <button class="suggestion" data-prompt="Помоги написать Python-программу"><b>⟡ Помощь с кодом</b><small>Разбирай и создавай код</small></button>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+    </section>
+    <div class="composer-wrap">
+      <form class="composer" id="composer">
+        <input id="prompt" autocomplete="off" placeholder="Напиши сообщение NEXAI..." aria-label="Сообщение">
+        <button class="send" aria-label="Отправить" type="submit">➤</button>
+      </form>
+      <p class="disclaimer" id="disclaimer">NEXAI Prototype · Сейчас используются демонстрационные ответы, ИИ-модель ещё не подключена.</p>
+    </div>
+  </main>
+</div>
+<script>
+  const chat = document.getElementById('chat');
+  const input = document.getElementById('prompt');
+  let lang = 'ru';
+  const copy = {
+    ru: {
+      placeholder:'Напиши сообщение NEXAI...', subtitle:'Твоя новая AI-система. Задавай вопросы, исследуй идеи и создавай новое.',
+      disclaimer:'NEXAI Prototype · Сейчас используются демонстрационные ответы, ИИ-модель ещё не подключена.',
+      status:'Интерфейс активен', welcome:'Привет! Я NEXAI — пока моя демонстрационная версия. Скоро здесь появится подключённая языковая модель. А пока можешь проверить интерфейс и отправку сообщений.',
+      empty:'Напиши сообщение, чтобы начать диалог.', generic:'Я получил твой запрос: «{q}».\n\nСейчас это демонстрационный режим: настоящая языковая модель ещё не подключена. Следующий шаг — создать Python backend на FastAPI и безопасно подключить AI API.',
+      newChat:'＋  Новый диалог'
+    },
+    en: {
+      placeholder:'Message NEXAI...', subtitle:'Your new AI system. Ask questions, explore ideas, and create something new.',
+      disclaimer:'NEXAI Prototype · Demo replies are active. The AI model is not connected yet.',
+      status:'Interface online', welcome:"Hello! I'm NEXAI — currently running in demo mode. A connected language model will be added soon. For now, you can test the interface and messaging.",
+      empty:'Type a message to start a conversation.', generic:'I received your request: “{q}”.\n\nThis is demo mode: a real language model is not connected yet. The next step is to build a Python backend with FastAPI and connect an AI API securely.',
+      newChat:'＋  New chat'
+    }
+  };
+  function addMessage(text, who){
+    const row=document.createElement('div'); row.className='message '+who;
+    const avatar=document.createElement('div'); avatar.className='avatar'; avatar.textContent=who==='user'?'YOU':'NX';
+    const bubble=document.createElement('div'); bubble.className='bubble'; bubble.textContent=text;
+    row.append(avatar,bubble); chat.append(row); row.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function sendMessage(value){
+    const q=value.trim(); if(!q) return;
+    document.getElementById('welcome').style.display='none';
+    document.getElementById('suggestions').style.display='none';
+    addMessage(q,'user'); input.value='';
+    const response=copy[lang].generic.replace('{q}',q);
+    setTimeout(()=>addMessage(response,'ai'),350);
+  }
+  document.getElementById('composer').addEventListener('submit',e=>{e.preventDefault();sendMessage(input.value)});
+  document.querySelectorAll('.suggestion').forEach(btn=>btn.addEventListener('click',()=>sendMessage(btn.dataset.prompt)));
+  document.getElementById('newChat').addEventListener('click',()=>{
+    chat.replaceChildren(); document.getElementById('welcome').style.display='';
+    document.getElementById('suggestions').style.display='grid'; input.focus();
+  });
+  document.getElementById('langBtn').addEventListener('click',()=>{
+    lang=lang==='ru'?'en':'ru'; const t=copy[lang];
+    input.placeholder=t.placeholder; document.getElementById('subtitle').textContent=t.subtitle;
+    document.getElementById('disclaimer').textContent=t.disclaimer; document.getElementById('statusText').textContent=t.status;
+    document.getElementById('newChat').textContent=t.newChat;
+    document.getElementById('sideLabel').textContent=lang==='ru'?'РАБОЧЕЕ ПРОСТРАНСТВО':'WORKSPACE';
+    document.getElementById('sideNote').textContent=lang==='ru'?'Интерфейс готов. Подключение настоящей языковой модели — следующий этап.':'The interface is ready. Connecting a real language model is the next step.';
+    document.getElementById('eyebrow').textContent=lang==='ru'?'ИНТЕЛЛЕКТ НОВОГО ПОКОЛЕНИЯ':'NEXT GENERATION INTELLIGENCE';
+    document.querySelectorAll('.suggestion').forEach((el,i)=>{
+      const ru=[['✦ Генерация идей','Найди новое направление'],['⌘ Изучить технологии','Сложное — простыми словами'],['⌁ Учиться и расти','Создай план обучения'],['⟡ Помощь с кодом','Разбирай и создавай код']];
+      const en=[['✦ Generate ideas','Find a new direction'],['⌘ Explore technology','Complex ideas, simply explained'],['⌁ Learn and grow','Build a learning plan'],['⟡ Coding help','Understand and create code']];
+      el.querySelector('b').textContent=(lang==='ru'?ru:en)[i][0]; el.querySelector('small').textContent=(lang==='ru'?ru:en)[i][1];
+    });
+  });
+  addMessage(copy.ru.welcome,'ai');
+</script>
+</body>
+</html>
